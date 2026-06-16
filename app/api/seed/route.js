@@ -1,0 +1,282 @@
+import connectDB from "../../lib/db";
+import Product from "../../models/product";
+
+export async function GET() {
+    await connectDB();
+    const products = await Product.find({});
+    await Product.deleteMany({});
+
+    await Product.insertMany([
+  {
+    title: "sneakers",
+    description: "Comfortable everyday sneakers designed for walking and casual wear with breathable fabric and durable sole.",
+    price: 19.99,
+    category: "footwear",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "red shirt",
+    description: "Stylish red cotton shirt perfect for casual outings and semi-formal occasions.",
+    price: 29.99,
+    category: "clothing",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "blue jeans",
+    description: "Classic blue denim jeans with a slim fit design, ideal for everyday wear.",
+    price: 49.99,
+    category: "clothing",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+
+  {
+    title: "black hoodie",
+    description: "Warm and cozy black hoodie made from soft fleece material, perfect for winter.",
+    price: 39.99,
+    category: "clothing",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "white t-shirt",
+    description: "Basic white t-shirt crafted from 100% cotton for everyday comfort.",
+    price: 14.99,
+    category: "clothing",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "running shoes",
+    description: "Lightweight running shoes designed for maximum performance and comfort during workouts.",
+    price: 59.99,
+    category: "footwear",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "leather wallet",
+    description: "Premium leather wallet with multiple card slots and a sleek minimalist design.",
+    price: 24.99,
+    category: "accessories",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "smart watch",
+    description: "Feature-rich smartwatch with fitness tracking, notifications, and heart rate monitoring.",
+    price: 129.99,
+    category: "electronics",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "wireless earbuds",
+    description: "High-quality wireless earbuds with noise cancellation and long battery life.",
+    price: 89.99,
+    category: "electronics",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "sunglasses",
+    description: "UV-protected stylish sunglasses suitable for outdoor activities and driving.",
+    price: 19.99,
+    category: "accessories",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+
+  {
+    title: "baseball cap",
+    description: "Adjustable cotton baseball cap for sun protection and casual style.",
+    price: 12.99,
+    category: "accessories",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "backpack",
+    description: "Durable travel backpack with multiple compartments for laptops and essentials.",
+    price: 44.99,
+    category: "bags",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "laptop sleeve",
+    description: "Protective laptop sleeve with soft padding and water-resistant exterior.",
+    price: 18.99,
+    category: "electronics",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "sports shorts",
+    description: "Lightweight sports shorts designed for gym workouts and running.",
+    price: 16.99,
+    category: "clothing",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "formal shoes",
+    description: "Elegant formal shoes made from polished leather for office and events.",
+    price: 69.99,
+    category: "footwear",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "hooded jacket",
+    description: "Water-resistant hooded jacket ideal for rainy and windy weather.",
+    price: 59.99,
+    category: "clothing",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "perfume",
+    description: "Long-lasting fragrance with a fresh and elegant scent for daily use.",
+    price: 34.99,
+    category: "beauty",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "face cream",
+    description: "Moisturizing face cream enriched with vitamins for healthy glowing skin.",
+    price: 22.99,
+    category: "beauty",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "gaming mouse",
+    description: "High-precision gaming mouse with customizable DPI and RGB lighting.",
+    price: 49.99,
+    category: "electronics",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "keyboard",
+    description: "Mechanical keyboard with tactile feedback and durable build for gaming and typing.",
+    price: 79.99,
+    category: "electronics",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+
+  {
+    title: "desk lamp",
+    description: "LED desk lamp with adjustable brightness and modern minimalist design.",
+    price: 25.99,
+    category: "home",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "office chair",
+    description: "Ergonomic office chair with lumbar support for long working hours.",
+    price: 149.99,
+    category: "furniture",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "coffee mug",
+    description: "Ceramic coffee mug with heat retention and comfortable grip handle.",
+    price: 9.99,
+    category: "kitchen",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "water bottle",
+    description: "Stainless steel insulated water bottle that keeps drinks cold or hot for hours.",
+    price: 14.99,
+    category: "kitchen",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "smartphone case",
+    description: "Shockproof smartphone case providing full protection against drops and scratches.",
+    price: 11.99,
+    category: "accessories",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "tablet",
+    description: "Lightweight tablet with high-resolution display for work and entertainment.",
+    price: 199.99,
+    category: "electronics",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "bluetooth speaker",
+    description: "Portable Bluetooth speaker with deep bass and waterproof design.",
+    price: 59.99,
+    category: "electronics",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "yoga mat",
+    description: "Non-slip yoga mat providing comfort and stability for workouts and meditation.",
+    price: 21.99,
+    category: "fitness",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "dumbbells set",
+    description: "Adjustable dumbbells set for strength training at home or gym.",
+    price: 89.99,
+    category: "fitness",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "skipping rope",
+    description: "Durable skipping rope designed for cardio workouts and endurance training.",
+    price: 8.99,
+    category: "fitness",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+
+  {
+    title: "winter gloves",
+    description: "Warm insulated gloves designed for cold weather protection.",
+    price: 13.99,
+    category: "clothing",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "scarf",
+    description: "Soft wool scarf that adds warmth and style during winter seasons.",
+    price: 17.99,
+    category: "clothing",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "belt",
+    description: "Classic leather belt suitable for formal and casual outfits.",
+    price: 15.99,
+    category: "accessories",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "watch",
+    description: "Elegant wrist watch with stainless steel design and precise timekeeping.",
+    price: 99.99,
+    category: "accessories",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "lip balm",
+    description: "Hydrating lip balm that protects lips from dryness and cracking.",
+    price: 5.99,
+    category: "beauty",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "gaming headset",
+    description: "Surround sound gaming headset with noise-canceling microphone.",
+    price: 69.99,
+    category: "electronics",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "travel pillow",
+    description: "Comfortable neck pillow for long journeys and flights.",
+    price: 19.99,
+    category: "travel",
+    imageUrl: "https://picsum.photos/500/300",
+  },
+  {
+    title: "suitcase",
+    description: "Hard-shell suitcase with wheels for smooth and secure travel.",
+    price: 89.99,
+    category: "travel",
+    imageUrl: "https://picsum.photos/500/300",
+  }
+]);
+    return Response.json({message: "Database seeded successfully"});
+}

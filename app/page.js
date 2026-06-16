@@ -1,65 +1,147 @@
-import Image from "next/image";
+'use client';
+
+import { useEffect, useState } from "react";
 
 export default function Home() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [query, setQuery] = useState("");
+  const [debug, setDebug] = useState(null); // 👈 NEW: for AI response debugging
+
+  // ================================
+  // 1. LOAD INITIAL PRODUCTS
+  // ================================
+  useEffect(() => {
+    console.log("📦 Fetching initial products...");
+
+    fetch("/api/products")
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to load products");
+        return res.json();
+      })
+      .then((data) => {
+        console.log("✅ Products loaded:", data);
+        setProducts(data);
+      })
+      .catch((err) => {
+        console.error("❌ Product fetch error:", err);
+        setError(err.message);
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  // ================================
+  // 2. AI SEARCH HANDLER
+  // ================================
+  const handleSearch = async () => {
+    try {
+      console.log("🚀 Sending search query:", query);
+
+      setLoading(true);
+      setError(null);
+
+      const res = await fetch("/api/ai-search", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ query }),
+      });
+
+      const data = await res.json();
+
+      console.log("🤖 AI Search response:", data);
+
+      // ================================
+      // 3. ERROR HANDLING
+      // ================================
+      if (!res.ok || !data.success) {
+        console.log("❌ Search failed:", data);
+        setError(data.message || "Search failed");
+        setProducts([]); // clear old products
+        setLoading(false);
+        return;
+      }
+
+      // ================================
+      // 4. FIX: extract correct field
+      // ================================
+      setProducts(data.products); // ✅ IMPORTANT FIX
+      setDebug(data); // store full AI response for debugging
+      setError(null);
+
+      console.log("📦 Products updated:", data.products);
+      console.log("🔑 Keywords used:", data.keywords);
+
+    } catch (err) {
+      console.error("❌ Search exception:", err);
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // ================================
+  // UI
+  // ================================
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+
+        {/* HEADER */}
+        <section className="mb-10 text-center">
+          <h1 className="text-3xl font-bold">All Products</h1>
+
+          <input
+            value={query}
+            type="text"
+            placeholder="Search products..."
+            className="mt-4 rounded-md border px-4 py-2"
+            onChange={(e) => setQuery(e.target.value)}
+          />
+
+          <button
+            className="mt-4 rounded-md bg-gray-700 px-4 py-2 text-white"
+            onClick={handleSearch}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            Search
+          </button>
+
+          {/* ================================ */}
+          {/* DEBUG PANEL (VERY USEFUL) */}
+          {/* ================================ */}
+          {debug && (
+            <pre className="mt-4 text-left text-xs bg-black text-green-300 p-3 rounded">
+              {JSON.stringify(debug, null, 2)}
+            </pre>
+          )}
+        </section>
+
+        {/* ================================ */}
+        {/* STATES */}
+        {/* ================================ */}
+        {loading ? (
+          <p>Loading...</p>
+        ) : error ? (
+          <p className="text-red-500">{error}</p>
+        ) : products.length === 0 ? (
+          <p>No products found</p>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product) => (
+              <div key={product._id || product.id} className="border p-4 rounded">
+                <img
+                  src={product.imageUrl || "/placeholder.png"}
+                  alt={product.title}
+                />
+                <h2>{product.title}</h2>
+                <p>{product.description}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </main>
   );
 }
